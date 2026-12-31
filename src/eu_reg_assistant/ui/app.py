@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import urllib.parse
 import uuid
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -15,6 +16,7 @@ from eu_reg_assistant.ui.theme import build_css, esc, safe_https_url
 
 DEFAULT_API_URL = os.getenv("API_BASE_URL", "http://localhost:8000")
 MAX_QUERY_CHARS = int(os.getenv("MAX_QUERY_CHARS", "1000"))
+LOGO_PATH = Path(__file__).resolve().parents[3] / "docs" / "assets" / "logo.png"
 
 EXAMPLE_QUERIES: list[tuple[str, str, str]] = [
     (
@@ -192,7 +194,7 @@ def main() -> None:
     """Render the public Dark/Light EU Regulation Assistant."""
     st.set_page_config(
         page_title="EU Regulation Assistant · AI Act & GDPR",
-        page_icon="§",
+        page_icon=str(LOGO_PATH) if LOGO_PATH.exists() else "§",
         layout="centered",
         initial_sidebar_state="expanded",
     )

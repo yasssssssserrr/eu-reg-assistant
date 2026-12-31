@@ -1,30 +1,34 @@
-# EU Regulation Assistant (AI Act & GDPR)
+<p align="center">
+  <img src="docs/assets/logo.png" alt="EU Regulation Assistant Logo" width="112" />
+</p>
 
-A bilingual (**English & German**) grounded Q&A system and API for the **EU AI Act** (Regulation (EU) 2024/1689, **as amended by Regulation (EU) 2026/1744**, in force since 27 July 2026) and the **GDPR** (Regulation (EU) 2016/679). Built in plain, typed Python — no RAG framework abstractions — with deterministic citation verification and a reproducible evaluation harness.
+<h1 align="center">EU Regulation Assistant (AI Act &amp; GDPR)</h1>
+
+<p align="center">
+  <strong>Bilingual (EN &amp; DE) grounded legal Q&amp;A, deterministic citation verification, defense-in-depth guardrails, and reproducible RAG evaluation.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yasssssssserrr/eu-reg-assistant/actions/workflows/ci.yml"><img src="https://github.com/yasssssssserrr/eu-reg-assistant/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Python-3.12-3279f9?style=flat-square" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/AI%20Act-2024%2F1689%20%2B%202026%2F1744-121317?style=flat-square" alt="EU AI Act 2026/1744" />
+  <img src="https://img.shields.io/badge/GDPR-2016%2F679-121317?style=flat-square" alt="GDPR" />
+  <img src="https://img.shields.io/badge/Unretrieved%20Citations-0-137333?style=flat-square" alt="0 Unretrieved Citations" />
+</p>
+
+A bilingual (**English & German**) grounded Q&A system and API for the **EU AI Act** (Regulation (EU) 2024/1689, **as amended by Regulation (EU) 2026/1744**, in force since 27 July 2026) and the **GDPR** (Regulation (EU) 2016/679). Built in plain, typed Python — no RAG framework abstractions — with deterministic citation verification, 3-layer AI guardrails (plus optional NVIDIA NeMo Guardrails), and a reproducible evaluation harness.
 
 > **Disclaimer:** This software is an engineering project and does **not** provide legal advice. Always verify legal obligations against the authentic Official Journal of the European Union.
 
 ---
 
-## Architecture
+## System Architecture
 
-```mermaid
-flowchart LR
-  Cellar["EU Publications Office\nCellar SPARQL + REST API"] --> Ingest["Structural XHTML Parser\n(EN & DE, 1:1 provision IDs)"]
-  Ingest --> Qdrant["Qdrant Vector Store\n(bge-m3 dense + IDF sparse)"]
+<p align="center">
+  <img src="docs/assets/system_architecture.svg" alt="Figure 1: EU Regulation Assistant End-to-End Bilingual Statutory RAG and Defense-in-Depth Verification Architecture" width="100%" />
+</p>
 
-  User["User (EN or DE)"] --> UI["Streamlit UI\n(Not legal advice banner\n+ visible excerpts)"]
-  UI --> API["FastAPI\n(/ask, /provision, /health)\nLength, SQLite WAL Rate Limit & Spend Cap"]
-  API --> InGuard["Layer-1 Input Guard\n(Unicode NFKC, GDPR PII Redaction,\nEN/DE Injection Block/Sanitize)"]
-  InGuard --> Cite["Direct Citation Parser\n(EN/DE metadata lookup)"]
-  InGuard --> Hybrid["Hybrid Retrieval (RRF)\n+ bge-reranker-v2-m3\n+ Binding Priority & Sibling Expansion"]
-  Cite --> Context["Layer-2 Context Guard\n(XML & Indirect-Injection Sanitization)"]
-  Hybrid --> Context
-  Context --> LLM["LLM Provider Interface\n(Local Ollama qwen2.5:7b\nor OpenAI-compatible)"]
-  LLM --> Verifier["Layer-3 Output Guard\n(Citation IDs, Numeric/Date Grounding,\nPrompt-Leak & Language Check)"]
-  Verifier --> API
-  Verifier --> Logs["Non-PII JSON Logs\n(request_id, guardrail flags, timings, cost)"]
-```
+*Figure 1. Four-stage bilingual statutory RAG architecture separating offline Cellar structural ingestion (top), online defense-in-depth inference and deterministic 3-gate verification (middle), and non-PII observability plus zero-cost CI evaluation (bottom). All reported figures (`R@10 = 0.984`, `MRR = 0.898`, `Refusal Acc = 0.980`, `0` unretrieved citations, `$0.0000/Q`) are generated directly from [`eval/runs/`](eval/runs/).*
 
 ---
 

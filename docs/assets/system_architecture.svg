@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" width="1320" height="760" role="img" aria-label="Figure 1: EU Regulation Assistant End-to-End Bilingual RAG and Defense-in-Depth Verification Architecture">
+  <defs>
+    <style>
+      .font-sans { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+      .font-mono { font-family: 'Roboto Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .fig-title { font-size: 17px; font-weight: 600; fill: #121317; letter-spacing: -0.02em; }
+      .fig-sub { font-size: 11.5px; font-weight: 400; fill: #5f6368; }
+      .stage-num { font-size: 10px; font-weight: 600; fill: #3279f9; letter-spacing: 0.08em; }
+      .stage-label { font-size: 11.5px; font-weight: 600; fill: #2f3034; }
+      .node-title { font-size: 12.5px; font-weight: 600; fill: #121317; }
+      .node-title-inv { font-size: 12.5px; font-weight: 600; fill: #ffffff; }
+      .node-sub { font-size: 10.5px; font-weight: 400; fill: #45474d; }
+      .node-sub-inv { font-size: 10.2px; font-weight: 400; fill: #cdd4dc; }
+      .mono-badge { font-size: 9.8px; font-weight: 500; }
+      .edge-label { font-size: 9.8px; font-weight: 500; fill: #5f6368; }
+      .edge-label-red { font-size: 9.8px; font-weight: 600; fill: #c5221f; }
+      .edge-label-green { font-size: 9.8px; font-weight: 600; fill: #137333; }
+      .lane-tag { font-size: 10px; font-weight: 600; fill: #5f6368; letter-spacing: 0.09em; }
+    </style>
+
+    <!-- Soft academic card shadow -->
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#121317" flood-opacity="0.06"/>
+    </filter>
+    <filter id="soft-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.8" flood-color="#121317" flood-opacity="0.045"/>
+    </filter>
+
+    <!-- Crisp publication arrowheads -->
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#45474d"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3279f9"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d93025"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#188038"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#80868b"/>
+    </marker>
+
+    <!-- Subtle academic dot-grid background for the main pipeline canvas -->
+    <pattern id="dot-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.7" fill="#e1e6ec"/>
+    </pattern>
+
+    <!-- Gradients for key architectural highlights -->
+    <linearGradient id="dark-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18191d"/>
+      <stop offset="100%" stop-color="#262932"/>
+    </linearGradient>
+    <linearGradient id="blue-tint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f8ff"/>
+      <stop offset="100%" stop-color="#eaf2ff"/>
+    </linearGradient>
+    <linearGradient id="teal-tint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2fbf6"/>
+      <stop offset="100%" stop-color="#e6f4ea"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure paper canvas -->
+  <rect width="1320" height="760" rx="16" fill="#ffffff" stroke="#e1e6ec" stroke-width="1.2"/>
+
+  <!-- ================= HEADER / FIGURE TITLE ================= -->
+  <rect x="0" y="0" width="1320" height="68" rx="16" fill="#f8f9fc"/>
+  <rect x="0" y="52" width="1320" height="16" fill="#f8f9fc"/>
+  <line x1="0" y1="68" x2="1320" y2="68" stroke="#e1e6ec" stroke-width="1"/>
+
+  <rect x="28" y="20" width="28" height="28" rx="7" fill="#121317"/>
+  <text x="42" y="39" text-anchor="middle" class="font-sans" font-size="16" font-weight="600" fill="#ffffff">§</text>
+
+  <text x="68" y="33" class="font-sans fig-title">Figure 1. EU Regulation Assistant — Bilingual Statutory RAG &amp; Defense-in-Depth Verification Architecture</text>
+  <text x="68" y="51" class="font-sans fig-sub">Consolidated EU AI Act (02024R1689-20260727 incl. Reg. 2026/1744) &amp; GDPR (02016R0679) · Plain Typed Python · Zero RAG Frameworks</text>
+
+  <!-- Top-right measured benchmark chips -->
+  <g transform="translate(932, 20)">
+    <rect x="0" y="0" width="118" height="28" rx="14" fill="#eff6ff" stroke="#c8dfff" stroke-width="1"/>
+    <text x="59" y="18" text-anchor="middle" class="font-mono mono-badge" fill="#1a73e8">R@10 = 0.984</text>
+
+    <rect x="126" y="0" width="114" height="28" rx="14" fill="#e6f4ea" stroke="#b7e1c2" stroke-width="1"/>
+    <text x="183" y="18" text-anchor="middle" class="font-mono mono-badge" fill="#137333">0 Unretrieved</text>
+
+    <rect x="248" y="0" width="112" height="28" rx="14" fill="#f1f3f4" stroke="#dadce0" stroke-width="1"/>
+    <text x="304" y="18" text-anchor="middle" class="font-mono mono-badge" fill="#202124">$0.0000 / Q</text>
+  </g>
+
+  <!-- ================= BAND A: OFFLINE INGESTION & DUAL INDEXING ================= -->
+  <rect x="24" y="86" width="1272" height="124" rx="12" fill="#f8f9fc" stroke="#dce3ec" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="42" y="106" class="font-mono lane-tag">OFFLINE CORPUS INGESTION &amp; STRUCTURAL INDEXING PIPELINE</text>
+
+  <!-- Node A1: Cellar API -->
+  <g transform="translate(42, 118)" filter="url(#soft-shadow)">
+    <rect width="248" height="76" rx="10" fill="#ffffff" stroke="#cdd4dc" stroke-width="1.2"/>
+    <!-- Document / API icon -->
+    <rect x="12" y="15" width="32" height="32" rx="8" fill="#eff6ff"/>
+    <path d="M22 23 h8 l4 4 v12 h-12 z M30 23 v4 h4" fill="none" stroke="#3279f9" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="54" y="29" class="font-sans node-title">EU Cellar SPARQL &amp; REST</text>
+    <text x="54" y="45" class="font-sans node-sub">Official Publications Office API</text>
+    <text x="54" y="61" class="font-mono mono-badge" fill="#5f6368">SHA-256 manifest · 10 XHTML docs</text>
+  </g>
+
+  <!-- Arrow A1 -> A2 -->
+  <line x1="290" y1="156" x2="342" y2="156" stroke="#45474d" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node A2: Structural XHTML Parser -->
+  <g transform="translate(346, 118)" filter="url(#soft-shadow)">
+    <rect width="292" height="76" rx="10" fill="#ffffff" stroke="#cdd4dc" stroke-width="1.2"/>
+    <!-- Structure tree icon -->
+    <rect x="12" y="15" width="32" height="32" rx="8" fill="#eff6ff"/>
+    <path d="M20 24 h16 M24 24 v14 M24 31 h10 M24 38 h10" fill="none" stroke="#3279f9" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="54" y="29" class="font-sans node-title">Structural Legal XHTML Parser</text>
+    <text x="54" y="45" class="font-sans node-sub">Articles · Paragraphs · Recitals · Annexes</text>
+    <text x="54" y="61" class="font-mono mono-badge" fill="#137333">1,609 EN ≡ 1,609 DE parity (0 leaks)</text>
+  </g>
+
+  <!-- Arrow A2 -> A3 -->
+  <line x1="638" y1="156" x2="690" y2="156" stroke="#45474d" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+
+  <!-- Node A3: Dual Vectorization -->
+  <g transform="translate(694, 118)" filter="url(#soft-shadow)">
+    <rect width="248" height="76" rx="10" fill="#ffffff" stroke="#cdd4dc" stroke-width="1.2"/>
+    <!-- Vector bars icon -->
+    <rect x="12" y="15" width="32" height="32" rx="8" fill="#eff6ff"/>
+    <rect x="19" y="31" width="3.5" height="9" rx="1" fill="#3279f9"/>
+    <rect x="26" y="24" width="3.5" height="16" rx="1" fill="#3279f9"/>
+    <rect x="33" y="28" width="3.5" height="12" rx="1" fill="#76bbff"/>
+    <text x="54" y="29" class="font-sans node-title">Multilingual Dual Indexing</text>
+    <text x="54" y="45" class="font-sans node-sub">BAAI/bge-m3 (1024-d) + IDF Sparse</text>
+    <text x="54" y="61" class="font-mono mono-badge" fill="#5f6368">Structural + Fixed-1200 baseline</text>
+  </g>
+
+  <!-- Arrow A3 -> A4 -->
+  <line x1="942" y1="156" x2="994" y2="156" stroke="#3279f9" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- Node A4: Qdrant Vector Store (Cylinder badge) -->
+  <g transform="translate(998, 118)" filter="url(#card-shadow)">
+    <rect width="276" height="76" rx="10" fill="url(#dark-grad)" stroke="#2f3034" stroke-width="1.2"/>
+    <!-- Cylinder DB icon -->
+    <ellipse cx="30" cy="27" rx="10" ry="4" fill="none" stroke="#76bbff" stroke-width="1.5"/>
+    <path d="M20 27 v14 c0 2.2 4.5 4 10 4 s10-1.8 10-4 v-14" fill="none" stroke="#76bbff" stroke-width="1.5"/>
+    <path d="M20 34 c0 2.2 4.5 4 10 4 s10-1.8 10-4" fill="none" stroke="#4fa0ff" stroke-width="1.2"/>
+    <text x="52" y="29" class="font-sans node-title-inv">Qdrant Hybrid Vector Store</text>
+    <text x="52" y="45" class="font-sans node-sub-inv">Dense Cosine + IDF Sparse + Metadata</text>
+    <text x="52" y="61" class="font-mono mono-badge" fill="#9dd2ff">3,218 structural · 2,152 fixed chunks</text>
+  </g>
+
+  <!-- Vertical feed connector from Qdrant down into Stage II Retrieval -->
+  <path d="M 1136 194 L 1136 218 L 570 218 L 570 250" fill="none" stroke="#3279f9" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+  <rect x="752" y="208" width="212" height="19" rx="9" fill="#ffffff" stroke="#d2e3fc" stroke-width="1"/>
+  <text x="858" y="221" text-anchor="middle" class="font-mono mono-badge" fill="#1a73e8">Indexed Provisions &amp; Payload Filters</text>
+
+  <!-- ================= BAND B: ONLINE GUARDRAILED RAG PIPELINE ================= -->
+  <rect x="24" y="232" width="1272" height="408" rx="14" fill="url(#dot-grid)" stroke="#d2dbe6" stroke-width="1.2"/>
+  <text x="42" y="253" class="font-mono lane-tag">ONLINE INFERENCE, GUARDRAILS &amp; DETERMINISTIC VERIFICATION PIPELINE</text>
+
+  <!-- STAGE I: CLIENT + API + INPUT GUARD -->
+  <g transform="translate(40, 268)">
+    <rect width="268" height="352" rx="12" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.2"/>
+    <text x="14" y="21" class="font-mono stage-num">STAGE I</text>
+    <text x="74" y="21" class="font-sans stage-label">Ingress &amp; Input Defense</text>
+    <line x1="0" y1="31" x2="268" y2="31" stroke="#eff2f7" stroke-width="1"/>
+
+    <!-- User + Streamlit + FastAPI -->
+    <g transform="translate(14, 44)" filter="url(#soft-shadow)">
+      <rect width="240" height="68" rx="9" fill="#f8f9fc" stroke="#cdd4dc" stroke-width="1"/>
+      <text x="12" y="21" class="font-sans node-title">User Query (EN / DE)</text>
+      <text x="12" y="37" class="font-sans node-sub">Streamlit UI → FastAPI (/ask)</text>
+      <text x="12" y="54" class="font-mono mono-badge" fill="#5f6368">SQLite WAL rate limit + spend cap</text>
+    </g>
+
+    <line x1="134" y1="112" x2="134" y2="132" stroke="#45474d" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+    <!-- Layer-1 Input Guard -->
+    <g transform="translate(14, 136)" filter="url(#card-shadow)">
+      <rect width="240" height="106" rx="10" fill="url(#blue-tint)" stroke="#3279f9" stroke-width="1.4"/>
+      <!-- Shield icon -->
+      <path d="M26 16 l8 3 v6 c0 5.5-3.4 9.6-8 11.2 c-4.6-1.6-8-5.7-8-11.2 v-6 z" fill="#3279f9"/>
+      <path d="M23 25 l2.2 2.2 4.3-4.5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="26" class="font-sans node-title">Layer-1 Input Guard</text>
+      <text x="14" y="47" class="font-sans node-sub">• Unicode NFKC anti-obfuscation</text>
+      <text x="14" y="63" class="font-sans node-sub">• GDPR PII redaction (email/IBAN/card)</text>
+      <text x="14" y="79" class="font-sans node-sub">• EN/DE injection block or sanitize</text>
+      <text x="14" y="95" class="font-mono mono-badge" fill="#1a73e8">&lt;1 ms · deterministic · 0 tokens</text>
+    </g>
+
+    <!-- Optional NVIDIA NeMo plugin box -->
+    <g transform="translate(14, 254)">
+      <rect width="240" height="44" rx="8" fill="#ffffff" stroke="#80868b" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="12" y="19" class="font-sans" font-size="11" font-weight="600" fill="#2f3034">Optional: NVIDIA NeMo Guardrails</text>
+      <text x="12" y="34" class="font-mono mono-badge" fill="#5f6368">GUARDRAILS_BACKEND=nemo (input rail)</text>
+    </g>
+    <line x1="134" y1="242" x2="134" y2="253" stroke="#80868b" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+    <!-- Fast-block pill -->
+    <g transform="translate(14, 308)">
+      <rect width="240" height="32" rx="8" fill="#fef3f2" stroke="#f28b82" stroke-width="1"/>
+      <text x="120" y="20" text-anchor="middle" class="font-mono edge-label-red">Pure attack → Block pre-LLM (0 tok)</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage I -> Stage II -->
+  <line x1="308" y1="440" x2="342" y2="440" stroke="#3279f9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- STAGE II: DUAL-PATH LEGAL RETRIEVAL & CONTEXT GUARD -->
+  <g transform="translate(346, 268)">
+    <rect width="346" height="352" rx="12" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.2"/>
+    <text x="14" y="21" class="font-mono stage-num">STAGE II</text>
+    <text x="78" y="21" class="font-sans stage-label">Dual-Path Legal Retrieval</text>
+    <line x1="0" y1="31" x2="346" y2="31" stroke="#eff2f7" stroke-width="1"/>
+
+    <!-- Path A: Direct Citation Lookup -->
+    <g transform="translate(16, 44)" filter="url(#soft-shadow)">
+      <rect width="314" height="58" rx="9" fill="#f8f9fc" stroke="#3279f9" stroke-width="1.1"/>
+      <text x="12" y="21" class="font-sans node-title">A. Direct Citation Metadata Lookup</text>
+      <text x="12" y="37" class="font-sans node-sub">EN/DE regex parser → exact Qdrant filter</text>
+      <text x="12" y="51" class="font-mono mono-badge" fill="#1a73e8">Art. 6(2) AI Act · Art. 17 Abs. 1 DSGVO (pin ≤3)</text>
+    </g>
+
+    <!-- Path B: Hybrid Dense + Sparse RRF -->
+    <g transform="translate(16, 114)" filter="url(#soft-shadow)">
+      <rect width="314" height="62" rx="9" fill="#f8f9fc" stroke="#cdd4dc" stroke-width="1"/>
+      <text x="12" y="21" class="font-sans node-title">B. Hybrid Search (Reciprocal Rank Fusion)</text>
+      <text x="12" y="37" class="font-sans node-sub">bge-m3 Dense ⊕ IDF Sparse · EN/DE dedupe</text>
+      <text x="12" y="53" class="font-mono mono-badge" fill="#5f6368">+ single-scroll ±1 sibling paragraph expansion</text>
+    </g>
+
+    <!-- Convergence circle ⊕ -->
+    <line x1="173" y1="176" x2="173" y2="195" stroke="#45474d" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+
+    <!-- Cross-encoder Reranker + Binding Priority -->
+    <g transform="translate(16, 198)" filter="url(#card-shadow)">
+      <rect width="314" height="68" rx="10" fill="url(#blue-tint)" stroke="#3279f9" stroke-width="1.3"/>
+      <text x="12" y="21" class="font-sans node-title">Cross-Encoder Reranker + Authority Rank</text>
+      <text x="12" y="37" class="font-sans node-sub">BAAI/bge-reranker-v2-m3 · binding articles first</text>
+      <text x="12" y="54" class="font-mono mono-badge" fill="#1a73e8">max 2 trailing recitals · MRR 0.898 · nDCG 0.908</text>
+    </g>
+
+    <!-- Pin line from Path A merging at top-k -->
+    <path d="M 330 73 L 339 73 L 339 232 L 331 232" fill="none" stroke="#3279f9" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+    <line x1="173" y1="266" x2="173" y2="283" stroke="#45474d" stroke-width="1.4" marker-end="url(#arrow-slate)"/>
+
+    <!-- Layer-2 Context Guard -->
+    <g transform="translate(16, 286)" filter="url(#soft-shadow)">
+      <rect width="314" height="52" rx="9" fill="#18191d" stroke="#2f3034" stroke-width="1"/>
+      <text x="12" y="21" class="font-sans node-title-inv">Layer-2 Context Sanitizer (Top-8)</text>
+      <text x="12" y="39" class="font-mono mono-badge" fill="#9dd2ff">&lt;retrieved_sources&gt; XML + indirect-injection strip</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage II -> Stage III -->
+  <line x1="692" y1="440" x2="726" y2="440" stroke="#3279f9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- STAGE III: GROUNDED STRUCTURED GENERATION -->
+  <g transform="translate(730, 268)">
+    <rect width="234" height="352" rx="12" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.2"/>
+    <text x="14" y="21" class="font-mono stage-num">STAGE III</text>
+    <text x="82" y="21" class="font-sans stage-label">Grounded LLM</text>
+    <line x1="0" y1="31" x2="234" y2="31" stroke="#eff2f7" stroke-width="1"/>
+
+    <!-- Prompt Template -->
+    <g transform="translate(14, 46)" filter="url(#soft-shadow)">
+      <rect width="206" height="66" rx="9" fill="#f8f9fc" stroke="#cdd4dc" stroke-width="1"/>
+      <text x="12" y="21" class="font-sans node-title">Strict Grounding Prompt</text>
+      <text x="12" y="37" class="font-sans node-sub">Untrusted-data XML fences</text>
+      <text x="12" y="53" class="font-mono mono-badge" fill="#5f6368">EN/DE answer_language lock</text>
+    </g>
+
+    <line x1="117" y1="112" x2="117" y2="136" stroke="#45474d" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+    <!-- LLM Provider Box -->
+    <g transform="translate(14, 140)" filter="url(#card-shadow)">
+      <rect width="206" height="106" rx="10" fill="url(#dark-grad)" stroke="#2f3034" stroke-width="1.2"/>
+      <text x="12" y="24" class="font-sans node-title-inv">LLM Provider Interface</text>
+      <text x="12" y="42" class="font-sans node-sub-inv">Local Ollama (qwen2.5:7b)</text>
+      <text x="12" y="58" class="font-sans node-sub-inv">or OpenAI-compatible API</text>
+      <rect x="12" y="70" width="182" height="24" rx="6" fill="#282b33" stroke="#3c4043" stroke-width="1"/>
+      <text x="103" y="86" text-anchor="middle" class="font-mono mono-badge" fill="#9dd2ff">temperature = 0.0 · JSON</text>
+    </g>
+
+    <line x1="117" y1="246" x2="117" y2="270" stroke="#45474d" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+
+    <!-- Structured Output Schema -->
+    <g transform="translate(14, 274)" filter="url(#soft-shadow)">
+      <rect width="206" height="64" rx="9" fill="#f8f9fc" stroke="#cdd4dc" stroke-width="1"/>
+      <text x="12" y="20" class="font-mono mono-badge" fill="#121317">RawGeneratedAnswer</text>
+      <text x="12" y="37" class="font-mono mono-badge" fill="#5f6368">claims[{statement, chunk_ids}]</text>
+      <text x="12" y="53" class="font-mono mono-badge" fill="#5f6368">refused · missing_info</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage III -> Stage IV -->
+  <line x1="964" y1="440" x2="998" y2="440" stroke="#3279f9" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- STAGE IV: LAYER-3 DETERMINISTIC OUTPUT VERIFIER -->
+  <g transform="translate(1002, 268)">
+    <rect width="278" height="352" rx="12" fill="#ffffff" stroke="#d8e1ec" stroke-width="1.2"/>
+    <text x="14" y="21" class="font-mono stage-num">STAGE IV</text>
+    <text x="82" y="21" class="font-sans stage-label">Deterministic Verification</text>
+    <line x1="0" y1="31" x2="278" y2="31" stroke="#eff2f7" stroke-width="1"/>
+
+    <!-- 3 Stacked Verification Gates -->
+    <g transform="translate(14, 44)" filter="url(#card-shadow)">
+      <rect width="250" height="148" rx="10" fill="#f8f9fc" stroke="#3279f9" stroke-width="1.4"/>
+      <text x="12" y="21" class="font-sans node-title">Layer-3 Output Verifier</text>
+
+      <!-- Gate 1 -->
+      <rect x="10" y="30" width="230" height="32" rx="6" fill="#ffffff" stroke="#d2e3fc" stroke-width="1"/>
+      <text x="20" y="45" class="font-mono mono-badge" fill="#1a73e8">G1</text>
+      <text x="42" y="45" class="font-sans" font-size="11" font-weight="600" fill="#121317">Exact chunk_id Membership</text>
+      <text x="42" y="57" class="font-sans" font-size="9.5" fill="#5f6368">Drop unretrieved IDs; safe sub-point norm</text>
+
+      <!-- Gate 2 -->
+      <rect x="10" y="68" width="230" height="32" rx="6" fill="#ffffff" stroke="#d2e3fc" stroke-width="1"/>
+      <text x="20" y="83" class="font-mono mono-badge" fill="#1a73e8">G2</text>
+      <text x="42" y="83" class="font-sans" font-size="11" font-weight="600" fill="#121317">Numeric &amp; Date Grounding</text>
+      <text x="42" y="95" class="font-sans" font-size="9.5" fill="#5f6368">Verify EUR fines, %, years vs. cited text</text>
+
+      <!-- Gate 3 -->
+      <rect x="10" y="106" width="230" height="32" rx="6" fill="#ffffff" stroke="#d2e3fc" stroke-width="1"/>
+      <text x="20" y="121" class="font-mono mono-badge" fill="#1a73e8">G3</text>
+      <text x="42" y="121" class="font-sans" font-size="11" font-weight="600" fill="#121317">Language &amp; Policy-Leak Gate</text>
+      <text x="42" y="133" class="font-sans" font-size="9.5" fill="#5f6368">Match EN/DE; block prompt/lawyer leaks</text>
+    </g>
+
+    <!-- Branch: Pass vs Fail-Closed -->
+    <line x1="80" y1="192" x2="80" y2="218" stroke="#188038" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <line x1="198" y1="192" x2="198" y2="218" stroke="#d93025" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+    <text x="80" y="210" text-anchor="middle" class="font-mono edge-label-green">≥1 valid</text>
+    <text x="198" y="210" text-anchor="middle" class="font-mono edge-label-red">0 valid</text>
+
+    <!-- Verified Answer Output -->
+    <g transform="translate(14, 222)" filter="url(#soft-shadow)">
+      <rect width="122" height="116" rx="9" fill="url(#teal-tint)" stroke="#34a853" stroke-width="1.2"/>
+      <text x="10" y="21" class="font-sans" font-size="11.5" font-weight="600" fill="#137333">Verified Answer</text>
+      <text x="10" y="38" class="font-sans" font-size="10" fill="#202124">• Linked claims</text>
+      <text x="10" y="53" class="font-sans" font-size="10" fill="#202124">• Visible excerpts</text>
+      <text x="10" y="68" class="font-sans" font-size="10" fill="#202124">• EUR-Lex URLs</text>
+      <text x="10" y="83" class="font-sans" font-size="10" fill="#202124">• Not legal advice</text>
+      <text x="10" y="103" class="font-mono mono-badge" fill="#137333">0 hallucinated IDs</text>
+    </g>
+
+    <!-- Fail-Closed Refusal Output -->
+    <g transform="translate(144, 222)" filter="url(#soft-shadow)">
+      <rect width="120" height="116" rx="9" fill="#fef3f2" stroke="#d93025" stroke-width="1.2"/>
+      <text x="10" y="21" class="font-sans" font-size="11.5" font-weight="600" fill="#c5221f">Safe Refusal</text>
+      <text x="10" y="38" class="font-sans" font-size="10" fill="#202124">• Fails closed</text>
+      <text x="10" y="53" class="font-sans" font-size="10" fill="#202124">• States missing</text>
+      <text x="10" y="66" class="font-sans" font-size="10" fill="#202124">  legal basis</text>
+      <text x="10" y="83" class="font-sans" font-size="10" fill="#202124">• sources = []</text>
+      <text x="10" y="103" class="font-mono mono-badge" fill="#c5221f">Refusal Acc 0.980</text>
+    </g>
+  </g>
+
+  <!-- ================= BAND C: OBSERVABILITY, EVAL HARNESS & REPRODUCIBILITY ================= -->
+  <rect x="24" y="654" width="1272" height="84" rx="12" fill="#121317"/>
+  <text x="44" y="676" class="font-mono" font-size="10" font-weight="600" fill="#9dd2ff" letter-spacing="0.09em">OBSERVABILITY, GUARDRAIL AUDIT &amp; REPRODUCIBLE EVALUATION PLANE</text>
+
+  <!-- Bottom 3 pills inside dark plane -->
+  <g transform="translate(44, 686)">
+    <rect width="388" height="38" rx="8" fill="#1e2028" stroke="#2f323d" stroke-width="1"/>
+    <text x="14" y="17" class="font-sans" font-size="11" font-weight="600" fill="#f8f9fc">Non-PII Structured Telemetry (JSON)</text>
+    <text x="14" y="31" class="font-mono mono-badge" fill="#9aa0a6">request_id · timings · tokens · cost · guardrail_flags</text>
+  </g>
+
+  <g transform="translate(448, 686)">
+    <rect width="414" height="38" rx="8" fill="#1e2028" stroke="#2f323d" stroke-width="1"/>
+    <text x="14" y="17" class="font-sans" font-size="11" font-weight="600" fill="#f8f9fc">Reproducible Benchmark &amp; Cross-Family Judge</text>
+    <text x="14" y="31" class="font-mono mono-badge" fill="#9aa0a6">100 EN/DE Qs (50 dev / 50 test) · gemma3:12b · Cohen's κ</text>
+  </g>
+
+  <g transform="translate(878, 686)">
+    <rect width="398" height="38" rx="8" fill="#1e2028" stroke="#2f323d" stroke-width="1"/>
+    <text x="14" y="17" class="font-sans" font-size="11" font-weight="600" fill="#f8f9fc">Zero-Cost GitHub Actions Regression Gate</text>
+    <text x="14" y="31" class="font-mono mono-badge" fill="#42c868">52 tests · ruff · mypy --strict · Qdrant :memory: R@5 ≥ 0.90</text>
+  </g>
+
+  <!-- Subtle vertical telemetry taps from Stage I & Stage IV into dark observability plane -->
+  <line x1="174" y1="620" x2="174" y2="652" stroke="#80868b" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+  <line x1="1140" y1="620" x2="1140" y2="652" stroke="#80868b" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrow-muted)"/>
+</svg>
