@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-24T20:41:28.615431+00:00",
+  "sparql_endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
+  "reuse_notice": "© European Union, https://eur-lex.europa.eu/, 1998-2026. Reused under Commission Decision 2011/833/EU on the reuse of Commission documents. Only European Union legislation published in the paper/electronic Official Journal of the European Union is deemed authentic.",
+  "discoveries": {
+    "ai_act": {
+      "base_celex": "32024R1689",
+      "latest_consolidated_celex": "02024R1689-20260727",
+      "consolidated_date": "2026-07-27",
+      "consolidated_work_uri": "http://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1",
+      "consolidates_celexes": [
+        "32024R1689",
+        "32026R1744",
+        "32026R1744R(01)"
+      ],
+      "amendments": [
+        {
+          "celex": "32026R1744",
+          "date": "2026-07-08",
+          "target": "32024R1689"
+        }
+      ],
+      "corrigenda": [
+        {
+          "celex": "32024R1689R(01)",
+          "date": "2025-10-09",
+          "target": "32024R1689"
+        },
+        {
+          "celex": "32024R1689R(02)",
+          "date": "2025-12-19",
+          "target": "32024R1689"
+        },
+        {
+          "celex": "32024R1689R(03)",
+          "date": "2026-03-27",
+          "target": "32024R1689"
+        },
+        {
+          "celex": "32024R1689R(04)",
+          "date": "2026-05-04",
+          "target": "32024R1689"
+        },
+        {
+          "celex": "32026R1744R(01)",
+          "date": "2026-09-29",
+          "target": "32026R1744"
+        }
+      ]
+    },
+    "gdpr": {
+      "base_celex": "32016R0679",
+      "latest_consolidated_celex": "02016R0679-20160504",
+      "consolidated_date": "2016-05-04",
+      "consolidated_work_uri": "http://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1",
+      "consolidates_celexes": [
+        "32016R0679",
+        "32016R0679R(01)",
+        "32016R0679R(02)",
+        "32016R0679R(03)"
+      ],
+      "amendments": [],
+      "corrigenda": [
+        {
+          "celex": "32016R0679R(01)",
+          "date": "2016-11-22",
+          "target": "32016R0679"
+        },
+        {
+          "celex": "32016R0679R(02)",
+          "date": "2018-05-23",
+          "target": "32016R0679"
+        },
+        {
+          "celex": "32016R0679R(03)",
+          "date": "2021-03-04",
+          "target": "32016R0679"
+        }
+      ]
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "ai_act_consolidated_en",
+      "act": "ai_act",
+      "role": "consolidated_body",
+      "celex": "02024R1689-20260727",
+      "language": "en",
+      "version_date": "2026-07-27",
+      "request_url": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1.0001.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+      "local_path": "data/raw/ai_act_consolidated_en.xhtml",
+      "sha256": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+      "size_bytes": 851286,
+      "downloaded_at": "2026-12-24T20:41:26.609151+00:00"
+    },
+    {
+      "doc_id": "ai_act_consolidated_de",
+      "act": "ai_act",
+      "role": "consolidated_body",
+      "celex": "02024R1689-20260727",
+      "language": "de",
+      "version_date": "2026-07-27",
+      "request_url": "https://publications.europa.eu/resource/celex/02024R1689-20260727",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1.0003.02/DOC_2",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+      "local_path": "data/raw/ai_act_consolidated_de.xhtml",
+      "sha256": "e7a8a3b90db3ead22ea5c183a6e83a3f2f8783bb6392e7e4504d3759469b3e67",
+      "size_bytes": 901043,
+      "downloaded_at": "2026-12-24T20:41:26.868388+00:00"
+    },
+    {
+      "doc_id": "ai_act_original_en",
+      "act": "ai_act",
+      "role": "original_recitals",
+      "celex": "32024R1689",
+      "language": "en",
+      "version_date": "2024-06-13",
+      "request_url": "https://publications.europa.eu/resource/celex/32024R1689",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689",
+      "local_path": "data/raw/ai_act_original_en.xhtml",
+      "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+      "size_bytes": 1262391,
+      "downloaded_at": "2026-12-24T20:41:27.137273+00:00"
+    },
+    {
+      "doc_id": "ai_act_original_de",
+      "act": "ai_act",
+      "role": "original_recitals",
+      "celex": "32024R1689",
+      "language": "de",
+      "version_date": "2024-06-13",
+      "request_url": "https://publications.europa.eu/resource/celex/32024R1689",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0004.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1689",
+      "local_path": "data/raw/ai_act_original_de.xhtml",
+      "sha256": "126daa7d62d9b0e9f4700d9ba5504b4a59ca9205b8764a1a27e40817d3144b3b",
+      "size_bytes": 1338179,
+      "downloaded_at": "2026-12-24T20:41:27.397675+00:00"
+    },
+    {
+      "doc_id": "ai_act_2026_1744_en",
+      "act": "ai_act",
+      "role": "amending_recitals",
+      "celex": "32026R1744",
+      "language": "en",
+      "version_date": "2026-07-08",
+      "request_url": "https://publications.europa.eu/resource/celex/32026R1744",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R1744",
+      "local_path": "data/raw/ai_act_2026_1744_en.xhtml",
+      "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db",
+      "size_bytes": 351287,
+      "downloaded_at": "2026-12-24T20:41:27.594868+00:00"
+    },
+    {
+      "doc_id": "ai_act_2026_1744_de",
+      "act": "ai_act",
+      "role": "amending_recitals",
+      "celex": "32026R1744",
+      "language": "de",
+      "version_date": "2026-07-08",
+      "request_url": "https://publications.europa.eu/resource/celex/32026R1744",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0004.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32026R1744",
+      "local_path": "data/raw/ai_act_2026_1744_de.xhtml",
+      "sha256": "b3d26418cdea495ab8da3f4c4d42c25f849a0c123dd18589b4498cd34fff4777",
+      "size_bytes": 374753,
+      "downloaded_at": "2026-12-24T20:41:27.792019+00:00"
+    },
+    {
+      "doc_id": "gdpr_consolidated_en",
+      "act": "gdpr",
+      "role": "consolidated_body",
+      "celex": "02016R0679-20160504",
+      "language": "en",
+      "version_date": "2016-05-04",
+      "request_url": "https://publications.europa.eu/resource/celex/02016R0679-20160504",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+      "local_path": "data/raw/gdpr_consolidated_en.xhtml",
+      "sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+      "size_bytes": 462324,
+      "downloaded_at": "2026-12-24T20:41:27.965399+00:00"
+    },
+    {
+      "doc_id": "gdpr_consolidated_de",
+      "act": "gdpr",
+      "role": "consolidated_body",
+      "celex": "02016R0679-20160504",
+      "language": "de",
+      "version_date": "2016-05-04",
+      "request_url": "https://publications.europa.eu/resource/celex/02016R0679-20160504",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0001.02/DOC_3",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02016R0679-20160504",
+      "local_path": "data/raw/gdpr_consolidated_de.xhtml",
+      "sha256": "ad895d90dc35be2f12371af880380af2282c68f370b3d207e5a7e8186cc094a1",
+      "size_bytes": 503459,
+      "downloaded_at": "2026-12-24T20:41:28.181018+00:00"
+    },
+    {
+      "doc_id": "gdpr_original_en",
+      "act": "gdpr",
+      "role": "original_recitals",
+      "celex": "32016R0679",
+      "language": "en",
+      "version_date": "2016-04-27",
+      "request_url": "https://publications.europa.eu/resource/celex/32016R0679",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "local_path": "data/raw/gdpr_original_en.xhtml",
+      "sha256": "962539af03738bf552319ff4ce42d69e5f95a576307c4dfed7bf87e81b646b9d",
+      "size_bytes": 806864,
+      "downloaded_at": "2026-12-24T20:41:28.382700+00:00"
+    },
+    {
+      "doc_id": "gdpr_original_de",
+      "act": "gdpr",
+      "role": "original_recitals",
+      "celex": "32016R0679",
+      "language": "de",
+      "version_date": "2016-04-27",
+      "request_url": "https://publications.europa.eu/resource/celex/32016R0679",
+      "resolved_cellar_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0004.03/DOC_1",
+      "eurlex_url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
+      "local_path": "data/raw/gdpr_original_de.xhtml",
+      "sha256": "219040a03cea829785c9f9752dcab9bfcee7b3c012092f5da8567640a816116d",
+      "size_bytes": 862613,
+      "downloaded_at": "2026-12-24T20:41:28.615431+00:00"
+    }
+  ]
+}

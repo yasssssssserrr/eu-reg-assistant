@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Data & local artifacts (manifest.json and structure_report.json stay tracked)
+data/raw/
+data/processed/*.jsonl
+data/qdrant_local/
+data/*.sqlite3*
+qdrant_storage/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,90 @@
+[project]
+name = "eu-reg-assistant"
+version = "0.1.0"
+description = "Grounded bilingual (EN/DE) Q&A assistant for the EU AI Act (as amended by 2026/1744) and GDPR with reproducible evaluation."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.4",
+    "httpx==0.29.0",
+    "lxml==6.2.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "qdrant-client==1.21.0",
+    "streamlit==1.69.0",
+    "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+ml-cuda = [
+    "sentence-transformers==6.3.0",
+    "torch==2.14.1",
+]
+ml-cpu = [
+    "sentence-transformers==6.3.0",
+    "torch==2.14.1",
+]
+nemo = [
+    "nemoguardrails==0.25.0",
+]
+
+[dependency-groups]
+dev = [
+    "lxml-stubs==0.5.1",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.uv]
+conflicts = [
+    [
+        { extra = "ml-cuda" },
+        { extra = "ml-cpu" },
+    ],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", extra = "ml-cuda", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { index = "pytorch-cpu", extra = "ml-cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["nemoguardrails"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests requiring live external services such as Qdrant",
+]
+addopts = "-m 'not integration'"
