@@ -340,3 +340,12 @@ def test_nemo_input_guard_layers_pii_redaction_and_handles_block_and_pass() -> N
     res_log = guard_log("Paraphrased jailbreak attempt.", 1000)
     assert res_log.action == "block"
     assert "nemo_input_rail_blocked" in res_log.flags
+
+
+def test_build_input_guard_requires_api_key_for_nemo_openai() -> None:
+    from eu_reg_assistant.config import Settings
+    from eu_reg_assistant.nemo_guardrails import build_input_guard
+
+    cfg = Settings(guardrails_backend="nemo", llm_provider="openai", openai_api_key=None)
+    with pytest.raises(ValueError, match="OPENAI_API_KEY"):
+        build_input_guard(cfg)

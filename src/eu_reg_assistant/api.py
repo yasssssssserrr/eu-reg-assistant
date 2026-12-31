@@ -1,5 +1,6 @@
 """FastAPI application serving /health, /ask, and /provision/{provision_id}."""
 
+import contextlib
 import ipaddress
 import threading
 from collections.abc import AsyncIterator, Callable
@@ -247,13 +248,14 @@ def create_app(
         if language is not None:
             conditions.append(FieldCondition(key="language", match=MatchValue(value=language)))
 
-        records, _ = rag.qdrant_client.scroll(
-            collection_name=STRUCTURAL_COLLECTION,
-            scroll_filter=Filter(must=conditions),
-            limit=4,
-            with_payload=True,
-            with_vectors=False,
-        )
+        with getattr(rag, "_qdrant_lock", None) or contextlib.nullcontext():
+            records, _ = rag.qdrant_client.scroll(
+                collection_name=STRUCTURAL_COLLECTION,
+                scroll_filter=Filter(must=conditions),
+                limit=4,
+                with_payload=True,
+                with_vectors=False,
+            )
         sources: list[CitationSource] = []
         for rec in records:
             if not rec.payload:

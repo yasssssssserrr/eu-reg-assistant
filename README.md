@@ -107,6 +107,15 @@ uv run python -m eu_reg_assistant.eval.render_results --write-readme README.md
 
 See [`docs/error-analysis.md`](docs/error-analysis.md) for a deep dive into **12 concrete `dev` failure cases** (including how capping narrative recitals raised `structural_hybrid_rerank` Recall@10 from `0.927` → `0.972` and nDCG@10 from `0.795` → `0.819`, and how failure inspection caught a 900-char excerpt truncation bug in the LLM judge).
 
+### Optional Hosted Comparison (`dev` split, n=50, Gemini Free Tier)
+
+From [`eval/runs/full_eval_dev_gemini_3_5_flash_lite.json`](eval/runs/full_eval_dev_gemini_3_5_flash_lite.json) using the same `hybrid_rerank` retriever and independent `gemma3:12b` judge (**preliminary**, `verified_by_human: false`):
+
+| Generator | Refusal Acc | Cite Prec | Cite Rec | Faithfulness | Correctness | p50 Latency | Cost / Q |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `ollama/qwen2.5:7b` (local) | 0.980 | 0.624 | 0.833 | 0.927 | 0.902 | 4.59s | `$0.0000` |
+| `gemini-3.5-flash-lite` (Free Tier) | **1.000** | **0.737** | **0.947** | **1.000** | **1.000** | **1.53s** | `$0.0000` *(equiv. `$0.0018`)* |
+
 ---
 
 ## Quickstart
@@ -134,6 +143,21 @@ uv run python -m eu_reg_assistant.retrieval.qdrant_store --qdrant-path data/qdra
 QDRANT_PATH=data/qdrant_local uv run uvicorn eu_reg_assistant.api:app --host 127.0.0.1 --port 8000
 uv run streamlit run src/eu_reg_assistant/ui/app.py
 ```
+
+<details>
+<summary>Optional: run with Gemini API Free Tier ($0) instead of local Ollama</summary>
+
+Set these variables in `.env` (never commit `.env`):
+
+```dotenv
+LLM_PROVIDER=openai
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
+OPENAI_API_KEY=<YOUR_GEMINI_FREE_TIER_KEY>
+OPENAI_MODEL=gemini-3.5-flash-lite
+MAX_DAILY_USD_SPEND=2.00
+```
+
+</details>
 
 ### Evaluation & Quality Checks
 

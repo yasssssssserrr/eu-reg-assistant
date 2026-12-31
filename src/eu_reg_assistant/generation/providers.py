@@ -149,6 +149,8 @@ class OpenAICompatibleProvider:
         model: str = "gpt-4o-mini",
         base_url: str = "https://api.openai.com/v1",
         timeout_seconds: float = 60.0,
+        max_retries: int = 1,
+        max_retry_delay_seconds: float = 5.0,
         http_client: httpx.Client | None = None,
     ) -> None:
         if not api_key:
@@ -157,6 +159,8 @@ class OpenAICompatibleProvider:
         self.model_name = model
         self.base_url = base_url.rstrip("/")
         self.timeout_seconds = timeout_seconds
+        self.max_retries = max(0, max_retries)
+        self.max_retry_delay_seconds = max(0.0, max_retry_delay_seconds)
         self._owns_client = http_client is None
         self._client = http_client or httpx.Client(timeout=timeout_seconds)
 
@@ -190,26 +194,23 @@ class OpenAICompatibleProvider:
             ],
         }
         resp: httpx.Response | None = None
-        for attempt in range(4):
+        for attempt in range(self.max_retries + 1):
             resp = self._client.post(
                 f"{self.base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {self.api_key}"},
                 json=payload,
                 timeout=self.timeout_seconds,
             )
-            if resp.status_code not in _RETRYABLE_STATUS_CODES or attempt == 3:
+            if resp.status_code not in _RETRYABLE_STATUS_CODES or attempt == self.max_retries:
                 break
             retry_after = resp.headers.get("Retry-After", "")
             if retry_after.replace(".", "", 1).isdigit():
                 delay = float(retry_after) + 1.0
-                max_delay = 65.0
             elif resp.status_code == 429:
                 delay = 20.0 * (attempt + 1)
-                max_delay = 60.0
             else:
                 delay = 2.0 * (2**attempt)
-                max_delay = 10.0
-            time.sleep(min(delay, max_delay))
+            time.sleep(min(delay, self.max_retry_delay_seconds))
         assert resp is not None
         resp.raise_for_status()
         data: dict[str, Any] = resp.json()

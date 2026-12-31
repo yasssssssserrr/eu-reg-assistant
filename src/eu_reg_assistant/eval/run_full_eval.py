@@ -17,7 +17,12 @@ from eu_reg_assistant.config import get_settings
 from eu_reg_assistant.eval.dataset import EvalQuestion, EvalSplit, load_questions
 from eu_reg_assistant.eval.metrics import percentile
 from eu_reg_assistant.generation.grounding import build_blocked_answer, generate_verified_answer
-from eu_reg_assistant.generation.providers import LLMProvider, OllamaProvider, build_provider
+from eu_reg_assistant.generation.providers import (
+    LLMProvider,
+    OllamaProvider,
+    OpenAICompatibleProvider,
+    build_provider,
+)
 from eu_reg_assistant.generation.schemas import VerifiedAnswer
 from eu_reg_assistant.nemo_guardrails import build_input_guard
 from eu_reg_assistant.retrieval.embedder import CrossEncoderReranker, DenseEmbedder
@@ -197,6 +202,9 @@ def run_full_eval(
         if generator_model
         else build_provider(settings)
     )
+    if isinstance(gen_provider, OpenAICompatibleProvider):
+        gen_provider.max_retries = 3
+        gen_provider.max_retry_delay_seconds = 60.0
     judge_provider: LLMProvider = (
         OllamaProvider(
             base_url=settings.ollama_base_url,

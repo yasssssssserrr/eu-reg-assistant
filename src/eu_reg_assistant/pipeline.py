@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
+import threading
 import time
 from pathlib import Path
 
@@ -48,6 +50,7 @@ class RAGPipeline:
         collection_name: str = STRUCTURAL_COLLECTION,
         max_query_chars: int = 1000,
         input_guard: InputGuardFn | None = None,
+        qdrant_lock: threading.Lock | None = None,
     ) -> None:
         self.qdrant_client = qdrant_client
         self.provider = provider
@@ -60,6 +63,7 @@ class RAGPipeline:
         self.input_guard: InputGuardFn = input_guard or (
             lambda q, limit: inspect_input(q, max_chars=limit)
         )
+        self._qdrant_lock = qdrant_lock
 
     def close(self) -> None:
         """Release Qdrant file locks and provider/embedder HTTP connections."""
@@ -100,17 +104,18 @@ class RAGPipeline:
             return blocked, []
 
         t_ret = time.perf_counter()
-        retrieved = retrieve(
-            self.qdrant_client,
-            guard.sanitized_query,
-            mode=self.retrieval_mode,
-            collection_name=self.collection_name,
-            top_k=self.top_k,
-            embedder=self.embedder,
-            reranker=self.reranker,
-            use_citation_lookup=True,
-            preferred_lang=lang,
-        )
+        with self._qdrant_lock or contextlib.nullcontext():
+            retrieved = retrieve(
+                self.qdrant_client,
+                guard.sanitized_query,
+                mode=self.retrieval_mode,
+                collection_name=self.collection_name,
+                top_k=self.top_k,
+                embedder=self.embedder,
+                reranker=self.reranker,
+                use_citation_lookup=True,
+                preferred_lang=lang,
+            )
         retrieval_ms = (time.perf_counter() - t_ret) * 1000.0
 
         verified = generate_verified_answer(
@@ -154,6 +159,7 @@ def build_default_pipeline(
         top_k=8,
         max_query_chars=cfg.max_query_chars,
         input_guard=build_input_guard(cfg),
+        qdrant_lock=threading.Lock() if resolved_path is not None else None,
     )
 
 

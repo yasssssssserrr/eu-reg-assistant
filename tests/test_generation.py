@@ -299,7 +299,10 @@ def test_openai_provider_retries_transient_503(monkeypatch: pytest.MonkeyPatch) 
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http_client:
         provider = OpenAICompatibleProvider(
-            api_key="test-key", model="gemini-3.5-flash-lite", http_client=http_client
+            api_key="test-key",
+            model="gemini-3.5-flash-lite",
+            max_retries=3,
+            http_client=http_client,
         )
         res = provider.generate_structured(
             system_prompt="sys", user_prompt="usr", json_schema={"type": "object"}

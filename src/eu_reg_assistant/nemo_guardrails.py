@@ -27,6 +27,7 @@ def _load_nemo_rails(
     engine: str | None = None,
     model: str | None = None,
     base_url: str | None = None,
+    api_key: str | None = None,
 ) -> Any:
     """Lazy-load NVIDIA NeMo Guardrails so default installs stay lightweight (<200 MB RAM)."""
     try:
@@ -44,8 +45,13 @@ def _load_nemo_rails(
             main_model.engine = engine
         if model:
             main_model.model = model
+        params = dict(main_model.parameters or {})
         if base_url:
-            main_model.parameters = {**(main_model.parameters or {}), "base_url": base_url}
+            params["base_url"] = base_url
+        if api_key:
+            params["openai_api_key"] = api_key
+        if params:
+            main_model.parameters = params
     return LLMRails(config)
 
 
@@ -59,12 +65,14 @@ class NemoInputGuard:
         engine: str | None = None,
         model: str | None = None,
         base_url: str | None = None,
+        api_key: str | None = None,
         rails: Any | None = None,
     ) -> None:
         self.config_path = config_path
         self._engine = engine
         self._model = model
         self._base_url = base_url
+        self._api_key = api_key
         self._rails = rails
         self._lock = threading.Lock()
 
@@ -77,6 +85,7 @@ class NemoInputGuard:
                         engine=self._engine,
                         model=self._model,
                         base_url=self._base_url,
+                        api_key=self._api_key,
                     )
         return self._rails
 
@@ -129,6 +138,10 @@ class NemoInputGuard:
 def build_input_guard(settings: Settings) -> InputGuardFn:
     """Return either the lightweight deterministic input guard or the layered NeMo input guard."""
     if settings.guardrails_backend == "nemo":
+        if settings.llm_provider == "openai" and not settings.openai_api_key:
+            raise ValueError(
+                "OPENAI_API_KEY must be set when GUARDRAILS_BACKEND=nemo and LLM_PROVIDER=openai"
+            )
         engine = "ollama" if settings.llm_provider == "ollama" else "openai"
         model = (
             settings.ollama_model if settings.llm_provider == "ollama" else settings.openai_model
@@ -143,5 +156,6 @@ def build_input_guard(settings: Settings) -> InputGuardFn:
             engine=engine,
             model=model,
             base_url=base_url,
+            api_key=settings.openai_api_key if settings.llm_provider == "openai" else None,
         )
     return lambda query, max_chars: inspect_input(query, max_chars=max_chars)

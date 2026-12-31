@@ -21,6 +21,7 @@ RUN if [ -n "$UV_EXTRA" ]; then \
 COPY src/ src/
 COPY config/ config/
 COPY .streamlit/ .streamlit/
+COPY docs/assets/logo.png docs/assets/logo.png
 COPY data/manifest.json data/manifest.json
 RUN if [ -n "$UV_EXTRA" ]; then \
       uv sync --locked --no-dev --extra "$UV_EXTRA"; \
