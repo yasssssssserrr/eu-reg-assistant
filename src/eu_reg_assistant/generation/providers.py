@@ -17,8 +17,13 @@ OPENAI_PRICE_PER_1M: dict[str, tuple[float, float]] = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4o": (2.50, 10.00),
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.6-flash": (1.50, 7.50),
+    "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-4-hydrogen": (1.50, 7.50),
 }
 FALLBACK_PAID_PRICE_PER_1M: tuple[float, float] = (5.00, 15.00)
+_RETRYABLE_STATUS_CODES = {429, 503}
 
 
 class LLMResponse(BaseModel):
@@ -184,12 +189,28 @@ class OpenAICompatibleProvider:
                 {"role": "user", "content": user_prompt},
             ],
         }
-        resp = self._client.post(
-            f"{self.base_url}/chat/completions",
-            headers={"Authorization": f"Bearer {self.api_key}"},
-            json=payload,
-            timeout=self.timeout_seconds,
-        )
+        resp: httpx.Response | None = None
+        for attempt in range(4):
+            resp = self._client.post(
+                f"{self.base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {self.api_key}"},
+                json=payload,
+                timeout=self.timeout_seconds,
+            )
+            if resp.status_code not in _RETRYABLE_STATUS_CODES or attempt == 3:
+                break
+            retry_after = resp.headers.get("Retry-After", "")
+            if retry_after.replace(".", "", 1).isdigit():
+                delay = float(retry_after) + 1.0
+                max_delay = 65.0
+            elif resp.status_code == 429:
+                delay = 20.0 * (attempt + 1)
+                max_delay = 60.0
+            else:
+                delay = 2.0 * (2**attempt)
+                max_delay = 10.0
+            time.sleep(min(delay, max_delay))
+        assert resp is not None
         resp.raise_for_status()
         data: dict[str, Any] = resp.json()
         elapsed_ms = (time.perf_counter() - t0) * 1000.0

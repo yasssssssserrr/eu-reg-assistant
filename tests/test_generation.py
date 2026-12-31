@@ -279,6 +279,36 @@ def test_ollama_and_openai_providers_via_mock_transport() -> None:
         OpenAICompatibleProvider(api_key="")
 
 
+def test_openai_provider_retries_transient_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("eu_reg_assistant.generation.providers.time.sleep", lambda _: None)
+    attempts = {"count": 0}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            return httpx.Response(503, json={"error": "busy"})
+        if attempts["count"] == 2:
+            return httpx.Response(429, json={"error": "rate_limit"})
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"ok": true}'}}],
+                "usage": {"prompt_tokens": 1000, "completion_tokens": 100},
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http_client:
+        provider = OpenAICompatibleProvider(
+            api_key="test-key", model="gemini-3.5-flash-lite", http_client=http_client
+        )
+        res = provider.generate_structured(
+            system_prompt="sys", user_prompt="usr", json_schema={"type": "object"}
+        )
+        assert attempts["count"] == 3
+        assert res.content == '{"ok": true}'
+        assert res.estimated_cost_usd == pytest.approx(0.00055)
+
+
 class _StubProvider:
     provider_name = "stub"
     model_name = "stub-model"
